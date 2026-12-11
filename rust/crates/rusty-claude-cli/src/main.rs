@@ -198,8 +198,7 @@ fn print_version() {
 fn launch_tui() -> Result<(), Box<dyn std::error::Error>> {
     let exe_dir = std::env::current_exe()?
         .parent()
-        .map(std::path::Path::to_path_buf)
-        .unwrap_or_default();
+        .map_or_else(std::path::PathBuf::new, std::path::Path::to_path_buf);
     let tui_bin = exe_dir.join("rune-tui");
     if tui_bin.exists() {
         let status = std::process::Command::new(&tui_bin).status()?;

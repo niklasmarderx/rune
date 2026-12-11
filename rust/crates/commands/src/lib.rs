@@ -1706,8 +1706,7 @@ fn usage_error(command: &str, argument_hint: &str) -> SlashCommandParseError {
 
 fn command_error(message: &str, command: &str, usage: &str) -> SlashCommandParseError {
     let detail = render_slash_command_help_detail(command)
-        .map(|detail| format!("\n\n{detail}"))
-        .unwrap_or_default();
+        .map_or_else(String::new, |detail| format!("\n\n{detail}"));
     SlashCommandParseError::new(format!("{message}\n  Usage            {usage}{detail}"))
 }
 

@@ -42,8 +42,7 @@ pub(crate) fn format_tool_call_start(name: &str, input: &str) -> String {
             format!(
                 "\x1b[1;33mEditing {path}\x1b[0m{}",
                 format_patch_preview(old_value, new_value)
-                    .map(|preview| format!("\n{preview}"))
-                    .unwrap_or_default()
+                    .map_or_else(String::new, |preview| format!("\n{preview}"))
             )
         }
         "glob_search" | "Glob" => format_search_start("🔎 Glob", &parsed),
