@@ -655,8 +655,7 @@ fn detect_prompt_misdelivery(
     let prompt_snippet = prompt
         .lines()
         .find(|line| !line.trim().is_empty())
-        .map(|line| line.trim().to_ascii_lowercase())
-        .unwrap_or_default();
+        .map_or_else(String::new, |line| line.trim().to_ascii_lowercase());
     if prompt_snippet.is_empty() {
         return None;
     }
